@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Half Adder Simulator</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: "Inter", "Segoe UI", sans-serif;
+    background: #f1f5f9;
+    color: #1e293b;
+}
+
+/* HEADER */
+header {
+    background: linear-gradient(120deg, #123b70, #053896);
+    color: white;
+    text-align: center;
+    padding: 28px 15px;
+}
+
+header h1 {
+    font-size: 28px;
+    margin-bottom: 8px;
+    letter-spacing: 1px;
+}
+
+header p {
+    font-size: 14px;
+    color: #dbeafe;
+}
+
+/* MAIN CONTAINER */
+.container {
+    max-width: 1000px;
+    margin: 35px auto;
+    padding: 0 18px;
+}
+
+/* CARDS */
+.card {
+    background: white;
+    padding: 25px;
+    margin-bottom: 22px;
+    border-radius: 14px;
+    box-shadow: 0 4px 15px rgba(15, 23, 42, 0.06);
+    border: 1px solid #e2e8f0;
+}
+
+.card h2 {
+    color: #123b70;
+    font-size: 21px;
+    margin-bottom: 25px;
+}
+
+/* INPUT SECTION */
+.input-section {
+    display: flex;
+    justify-content: center;
+    gap: 90px;
+    flex-wrap: wrap;
+}
+
+.input-group {
+    text-align: center;
+}
+
+.input-group h3 {
+    margin-bottom: 13px;
+    font-size: 16px;
+    color: #334155;
+}
+
+.buttons {
+    display: flex;
+    gap: 8px;
+}
+
+.input-btn {
+    width: 60px;
+    height: 48px;
+    border: 1px solid #cbd5e1;
+    border-radius: 9px;
+    background: #f1f5f9;
+    color: #123b70;
+    font-size: 19px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.input-btn.active {
+    background: #053896;
+    color: white;
+    border-color: #053896;
+}
+
+.input-btn:hover {
+    transform: translateY(-2px);
+}
+
+/* ACTION BUTTONS */
+.action-buttons {
+    text-align: center;
+    margin-top: 30px;
+}
+
+.action-buttons button {
+    padding: 12px 28px;
+    margin: 0 6px;
+    border: none;
+    border-radius: 8px;
+    background: #053896;
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+    font-size: 14px;
+    transition: 0.2s;
+}
+
+.action-buttons button:hover {
+    background: #053896;
+    transform: translateY(-2px);
+}
+
+.action-buttons .reset {
+    background: #64748b;
+}
+
+.action-buttons .reset:hover {
+    background: #475569;
+}
+
+/* OUTPUT SECTION */
+.output-section {
+    display: flex;
+    justify-content: center;
+    gap: 25px;
+    flex-wrap: wrap;
+}
+
+.output-box {
+    width: 190px;
+    padding: 22px;
+    text-align: center;
+    background: #f8fafc;
+    border: 1px solid #dbeafe;
+    border-radius: 12px;
+    transition: 0.2s;
+}
+
+.output-box:hover {
+    transform: translateY(-3px);
+}
+
+.output-box h3 {
+    font-size: 16px;
+    margin-bottom: 15px;
+    color: #334155;
+}
+
+.output-value {
+    font-size: 34px;
+    font-weight: bold;
+    color: #0c3d8b;
+}
+
+.output-status {
+    font-size: 12px;
+    margin-top: 9px;
+    color: #64748b;
+}
+
+.sum-box {
+    border-top: 4px solid #2563eb;
+}
+
+.carry-box {
+    border-top: 4px solid #16a34a;
+}
+
+/* TRUTH TABLE */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: center;
+}
+
+th, td {
+    padding: 14px;
+    border: 1px solid #e2e8f0;
+}
+
+th {
+    background: #123b70;
+    color: white;
+}
+
+tr:nth-child(even) {
+    background: #f1f5f9;
+}
+
+.active-row {
+    background: #ccfbf1 !important;
+    font-weight: bold;
+    color: #053896;
+}
+
+/* FORMULA */
+.formula {
+    background: #f0fdfa;
+    padding: 20px;
+    border-left: 5px solid #053896;
+    border-radius: 8px;
+    line-height: 2;
+}
+
+.formula h3 {
+    color: #053896;
+    margin-top: 5px;
+}
+
+/* FOOTER */
+footer {
+    background: #123b70;
+    color: white;
+    text-align: center;
+    padding: 20px;
+    margin-top: 40px;
+    font-size: 14px;
+}
+
+/* MOBILE */
+@media(max-width: 600px) {
+    header h1 {
+        font-size: 22px;
+    }
+
+    .input-section {
+        gap: 35px;
+    }
+
+    .output-box {
+        width: 100%;
+    }
+
+    .card {
+        padding: 18px;
+    }
+
+    table {
+        font-size: 13px;
+    }
+
+    th, td {
+        padding: 10px 5px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>HALF ADDER SIMULATOR</h1>
+    <p>Digital Fundamentals | Data Structures | Software Engineering</p>
+</header>
+
+<div class="container">
+
+    <!-- INPUT CARD -->
+    <div class="card">
+
+        <h2>Give Binary Inputs</h2>
+
+        <div class="input-section">
+
+            <div class="input-group">
+                <h3>Input A</h3>
+
+                <div class="buttons">
+                    <button class="input-btn active"
+                    id="a0" onclick="selectInput(0,0)">0</button>
+
+                    <button class="input-btn"
+                    id="a1" onclick="selectInput(0,1)">1</button>
+                </div>
+            </div>
+
+            <div class="input-group">
+                <h3>Input B</h3>
+
+                <div class="buttons">
+                    <button class="input-btn active"
+                    id="b0" onclick="selectInput(1,0)">0</button>
+
+                    <button class="input-btn"
+                    id="b1" onclick="selectInput(1,1)">1</button>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="action-buttons">
+            <button onclick="calculate()">Calculate</button>
+            <button class="reset" onclick="resetSimulator()">Reset</button>
+        </div>
+
+    </div>
+
+    <!-- OUTPUT CARD -->
+    <div class="card">
+
+        <h2>Output Results</h2>
+
+        <div class="output-section">
+
+            <div class="output-box sum-box">
+                <h3>SUM (XOR)</h3>
+                <div class="output-value" id="sum">0</div>
+                <div class="output-status" id="sumStatus">
+                    Waiting for calculation
+                </div>
+            </div>
+
+            <div class="output-box carry-box">
+                <h3>CARRY (AND)</h3>
+                <div class="output-value" id="carry">0</div>
+                <div class="output-status" id="carryStatus">
+                    Waiting for calculation
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+
+
+</div>
+
+<footer>
+    Half Adder Simulator | Combined Assignment
+</footer>
+
+<script>
+
+// Array to store binary inputs
+let inputs = [0, 0];
+
+// Select input values
+function selectInput(index, value) {
+
+    inputs[index] = value;
+
+    if(index === 0) {
+
+        document.getElementById("a0")
+        .classList.toggle("active", value === 0);
+
+        document.getElementById("a1")
+        .classList.toggle("active", value === 1);
+
+    } else {
+
+        document.getElementById("b0")
+        .classList.toggle("active", value === 0);
+
+        document.getElementById("b1")
+        .classList.toggle("active", value === 1);
+
+    }
+}
+
+// Calculate outputs
+function calculate() {
+
+    let A = inputs[0];
+    let B = inputs[1];
+
+    // XOR operation for SUM
+    let SUM = A ^ B;
+
+    // AND operation for CARRY
+    let CARRY = A & B;
+
+    document.getElementById("sum").textContent = SUM;
+    document.getElementById("carry").textContent = CARRY;
+
+    document.getElementById("sumStatus").textContent =
+        SUM === 1 ? "Output ON" : "Output OFF";
+
+    document.getElementById("carryStatus").textContent =
+        CARRY === 1 ? "Output ON" : "Output OFF";
+
+    // Highlight truth table row
+    document.querySelectorAll("tbody tr").forEach(row => {
+        row.classList.remove("active-row");
+    });
+
+    let rowID = "row" + A + B;
+
+    document.getElementById(rowID)
+    .classList.add("active-row");
+
+}
+
+// Reset simulator
+function resetSimulator() {
+
+    inputs = [0, 0];
+
+    selectInput(0, 0);
+    selectInput(1, 0);
+
+    document.getElementById("sum").textContent = "0";
+    document.getElementById("carry").textContent = "0";
+
+    document.getElementById("sumStatus").textContent =
+        "Waiting for calculation";
+
+    document.getElementById("carryStatus").textContent =
+        "Waiting for calculation";
+
+    document.querySelectorAll("tbody tr").forEach(row => {
+        row.classList.remove("active-row");
+    });
+}
+</script>
+</body>
+</html>
